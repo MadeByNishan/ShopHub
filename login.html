@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Login to ShopHub — Access your customer or vendor account.">
+  <title>Login — ShopHub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+
+<body>
+
+  <!-- Background blobs -->
+  <div class="auth-bg">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+  </div>
+
+  <!-- Top bar -->
+  <header class="auth-header">
+    <a href="index.html" class="logo">
+      <span class="logo-icon">🛍</span>
+      <span class="logo-text">Shop<span class="logo-accent">Hub</span></span>
+    </a>
+    <a href="index.html" class="back-link" data-i18n="back_to_home">
+      <span class="back-icon">←</span>
+      <span>Back to Home</span>
+    </a>
+  </header>
+
+  <!-- Card -->
+  <main class="auth-main">
+    <div class="auth-card" id="authCard">
+
+      <!-- Left panel (decorative) -->
+      <div class="auth-panel">
+        <div class="panel-content">
+          <div class="panel-icon">🛍</div>
+          <h2 data-i18n="welcome_back">Welcome Back!</h2>
+          <p data-i18n="welcome_back_desc">Log in to manage your orders, favourite shops, or your vendor dashboard.</p>
+        </div>
+
+        <div class="panel-logo">
+          <span class="logo-icon">🛍</span>
+          <span class="logo-text">ShopHub</span>
+        </div>
+
+        <div class="panel-illustration">🛍</div>
+      </div>
+
+      <!-- Right form panel -->
+      <div class="auth-form-wrap">
+
+        <div class="form-header">
+          <h1 data-i18n="login_title">Log In</h1>
+          <p data-i18n="login_subtitle">Choose your account type to continue</p>
+        </div>
+
+        <!-- Role selector -->
+        <div class="role-selector" role="group" aria-label="Account type">
+          <button class="role-btn active" id="roleCustomer" data-role="customer" aria-pressed="true">
+            <span class="role-label" data-i18n="customer">Customer</span>
+          </button>
+          <button class="role-btn" id="roleVendor" data-role="vendor" aria-pressed="false">
+            <span class="role-label" data-i18n="vendor">Vendor</span>
+          </button>
+        </div>
+
+        <div class="role-hint" id="roleHint">
+          <span data-i18n="log_in_as">Logging in as a</span> <strong id="roleDisplay">Customer</strong>
+        </div>
+
+        <!-- Login Form -->
+        <form class="auth-form active" id="loginForm" novalidate>
+
+          <div class="field-group">
+            <label for="loginEmail" data-i18n="email_address">Email Address</label>
+            <div class="input-wrap">
+              <input type="email" id="loginEmail" name="email" placeholder="you@example.com" autocomplete="email"
+                required>
+            </div>
+            <span class="field-error" id="emailError"></span>
+          </div>
+
+          <div class="field-group">
+            <div class="label-row">
+              <label for="loginPassword" data-i18n="password">Password</label>
+              <a href="#" class="forgot-link" id="forgotLink" data-i18n="forgot_password">Forgot password?</a>
+            </div>
+            <div class="input-wrap">
+              <input type="password" id="loginPassword" name="password" placeholder="Enter your password"
+                autocomplete="current-password" required>
+              <button type="button" class="toggle-pw" id="togglePw" aria-label="Show password">👁</button>
+            </div>
+            <span class="field-error" id="passwordError"></span>
+          </div>
+
+          <div class="checkbox-row">
+            <label class="checkbox-label">
+              <input type="checkbox" id="rememberMe" name="remember">
+              <span class="checkbox-custom"></span>
+              <span data-i18n="remember_me">Remember me</span>
+            </label>
+          </div>
+
+          <button type="submit" class="btn-submit" id="loginBtn">
+            <span class="btn-text" data-i18n="login">Sign In</span>
+          </button>
+
+          <p class="switch-link">
+            <span data-i18n="donot_have_account">Don't have an account?</span>
+            <a href="register.html" data-i18n="register_now">Register now</a>
+          </p>
+
+        </form>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="alert" aria-live="polite"></div>
+
+  <script src="js/language.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+
+</html>

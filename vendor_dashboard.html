@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Manage your ShopHub store, inventory, orders, credit accounts, and analytics.">
+  <title>Vendor Dashboard — ShopHub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+
+<body>
+
+  <div class="app-container" id="appContainer">
+
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <a href="index.html" class="sidebar-logo">
+          <span class="logo-icon">🛍</span>
+          <span class="logo-text">Shop<span class="logo-accent">Hub</span></span>
+        </a>
+        <span class="vendor-badge" data-i18n="vendor_badge">Vendor</span>
+      </div>
+
+      <div class="profile-card">
+        <div class="profile-avatar" id="avatarLetter">V</div>
+        <div class="profile-info">
+          <h4 id="vendorStoreName">Loading Store...</h4>
+          <p id="vendorOwnerName">Owner Dashboard</p>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <li class="nav-item active" data-target="panelOverview">
+          <a href="#" data-i18n="overview"> Overview</a>
+        </li>
+        <li class="nav-item" data-target="panelAddProduct">
+          <a href="#" data-i18n="add_product"> Add Product</a>
+        </li>
+        <li class="nav-item" data-target="panelInventory">
+          <a href="#" data-i18n="inventory"> Inventory / Stock</a>
+        </li>
+        <li class="nav-item" data-target="panelOrders">
+          <a href="#" data-i18n="manage_orders"> Manage Orders</a>
+        </li>
+        <li class="nav-item" data-target="panelCredit">
+          <a href="#" data-i18n="credit_ledger"> Credit Ledger</a>
+        </li>
+        <li class="nav-item" data-target="panelFinance">
+          <a href="#" data-i18n="income_expenses"> Income & Expenses</a>
+        </li>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="login.html" class="btn-logout" id="logoutBtn" data-i18n="logout">
+          Logout
+        </a>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+      <!-- Top Navbar -->
+      <header class="top-navbar">
+        <div class="nav-left">
+          <button class="menu-trigger" id="menuTrigger" aria-label="Toggle navigation">☰</button>
+          <button class="btn-back-overview" id="btnBackOverview" title="Back to Overview">
+            <span class="back-icon">←</span>
+            <span>Back to Overview</span>
+          </button>
+          <h1 class="section-title" id="pageTitle">Dashboard Overview</h1>
+        </div>
+        <div class="nav-right">
+          <a href="index.html" class="btn-home">
+            <span class="back-icon">←</span>
+            <span>Storefront</span>
+          </a>
+        </div>
+      </header>
+
+      <!-- Panel Body Container -->
+      <div class="panel-body">
+
+        <!-- PANEL 1: OVERVIEW & STATISTICS -->
+        <section class="dashboard-panel active" id="panelOverview">
+
+          <!-- KPI Cards Grid -->
+          <div class="kpi-grid">
+            <div class="kpi-card accented" data-target="panelFinance" title="View Income & Expenses">
+              <div class="kpi-info">
+                <p>Today's Sales</p>
+                <h3 id="statTodaySales">Rs. 0.00</h3>
+              </div>
+              <div class="kpi-icon-wrap">📈</div>
+            </div>
+            <div class="kpi-card" data-target="panelOrders" title="View Active Orders">
+              <div class="kpi-info">
+                <p>Active Orders</p>
+                <h3 id="statActiveOrders">0</h3>
+              </div>
+              <div class="kpi-icon-wrap">🛍</div>
+            </div>
+            <div class="kpi-card" data-target="panelCredit" title="View Credit Ledger">
+              <div class="kpi-info">
+                <p>Outstanding Credit</p>
+                <h3 id="statTotalCredit">Rs. 0.00</h3>
+              </div>
+              <div class="kpi-icon-wrap" style="color: var(--warning);">💳</div>
+            </div>
+            <div class="kpi-card" data-target="panelInventory" title="View Inventory / Stock">
+              <div class="kpi-info">
+                <p>Total Products</p>
+                <h3 id="statTotalProducts">0</h3>
+              </div>
+              <div class="kpi-icon-wrap">📦</div>
+            </div>
+          </div>
+
+          <!-- Charts and Alerts Grid -->
+          <div class="charts-grid">
+
+            <!-- Financial Performance Chart Card -->
+            <div class="chart-card">
+              <div class="chart-header">
+                <h4>Monthly Income & Expenses</h4>
+                <div class="chart-legend">
+                  <div class="legend-item">
+                    <span class="legend-color" style="background: var(--primary);"></span>
+                    <span>Income</span>
+                  </div>
+                  <div class="legend-item">
+                    <span class="legend-color" style="background: var(--danger);"></span>
+                    <span>Expenses</span>
+                  </div>
+                </div>
+              </div>
+              <div class="chart-container">
+                <svg class="svg-chart" viewBox="0 0 500 250" preserveAspectRatio="none" id="salesOverviewChart">
+                  <!-- Chart grids and curves will be rendered dynamically via JS -->
+                </svg>
+              </div>
+            </div>
+
+            <!-- Stock Alerts Card -->
+            <div class="chart-card" style="min-height: auto;">
+              <div class="chart-header">
+                <h4>Stock alerts / Low Stock</h4>
+              </div>
+              <div class="quick-stock-list" id="quickStockList">
+                <!-- Injected via JS -->
+                <p style="color: var(--text-secondary); font-size: 13px; text-align: center; margin-top: 40px;">Checking
+                  stock levels...</p>
+              </div>
+            </div>
+
+          </div>
+
+        </section>
+
+
+        <!--  PANEL 2: ADD PRODUCT -->
+        <section class="dashboard-panel" id="panelAddProduct">
+
+          <div class="product-creation-layout">
+
+            <!-- Left Side: Manual Addition Form -->
+            <div class="card-panel">
+              <div class="panel-title-row">
+                <h3>Product Details</h3>
+                <p>Fill out the fields manually to add a new product to your inventory.</p>
+              </div>
+
+              <form id="addProductForm" class="form-grid">
+                <div class="form-field form-group-full">
+                  <label for="prodName">Product Name *</label>
+                  <input type="text" id="prodName" class="input-style" placeholder="e.g. Premium Basmati Rice 5kg"
+                    required>
+                </div>
+
+                <div class="form-field">
+                  <label for="prodSKU">SKU / Barcode *</label>
+                  <input type="text" id="prodSKU" class="input-style" placeholder="e.g. 8901234567890" required>
+                </div>
+
+                <div class="form-field">
+                  <label for="prodCategory">Category *</label>
+                  <div class="custom-select-wrap">
+                    <select id="prodCategory" class="input-style" required>
+                      <option value="" disabled selected>Select Category</option>
+                      <option value="Groceries">Groceries</option>
+                      <option value="General Store">General Store</option>
+                      <option value="Bakery">Bakery</option>
+                      <option value="Beverages">Beverages</option>
+                      <option value="Electronics">Electronics</option>
+                      <option value="Other">Other</option>
+                    </select>
+                    <span class="cs-face">Select Category</span>
+                    <span class="cs-arrow">▾</span>
+                  </div>
+                </div>
+
+                <div class="form-field">
+                  <label for="prodPrice">Unit Price (Rs.) *</label>
+                  <input type="number" id="prodPrice" class="input-style" min="0.1" step="0.1" placeholder="0.00"
+                    required>
+                </div>
+
+                <div class="form-field">
+                  <label for="prodStock">Initial Stock Qty *</label>
+                  <input type="number" id="prodStock" class="input-style" min="0" step="1" placeholder="10" required>
+                </div>
+
+                <div class="form-field form-group-full">
+                  <label for="prodDesc">Description</label>
+                  <textarea id="prodDesc" class="input-style"
+                    placeholder="Product details, wholesale information, etc..."></textarea>
+                </div>
+
+                <div class="form-field form-group-full">
+                  <label>Product Cover Image</label>
+                  <div class="drag-upload-area" id="imageDragArea">
+                    <span class="drag-icon">🖼️</span>
+                    <p>Drag & Drop Product Image here, or <span
+                        style="color: var(--primary); text-decoration: underline;">Browse files</span></p>
+                    <span>Supports JPG, PNG (Max 2MB)</span>
+                    <input type="file" id="prodImageFile" accept="image/*" style="display:none;">
+                    <div id="imagePreviewContainer" style="display:none; margin-top: 10px; width: 100%;">
+                      <img id="imagePreview" src="#" alt="Preview" style="max-height: 100px; border-radius: 8px;">
+                      <button type="button" id="btnRemoveImage"
+                        style="background: none; border: none; color: var(--danger); font-size: 12px; cursor: pointer; display: block; margin: 4px auto 0;">Remove</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-group-full" style="margin-top: 10px;">
+                  <button type="submit" class="btn-primary" style="width: 100%;">
+                    Save Product to Catalog
+                  </button>
+                </div>
+              </form>
+            </div>
+
+          </div>
+
+        </section>
+
+
+        <!--PANEL 3: MANAGE PRODUCTS & INVENTORY-->
+        <section class="dashboard-panel" id="panelInventory">
+
+          <div class="table-controls">
+            <div class="search-field-wrap">
+              <span class="search-icon">🔍</span>
+              <input type="text" id="inventorySearch" class="input-style"
+                placeholder="Search by name, SKU or barcode...">
+            </div>
+
+            <div class="filter-group">
+              <div class="custom-select-wrap">
+                <select id="inventoryCategoryFilter" class="input-style" style="padding: 10px 14px;">
+                  <option value="all" disabled selected>Select Category</option>
+                  <option value="Groceries">Groceries</option>
+                  <option value="General Store">General Store</option>
+                  <option value="Bakery">Bakery</option>
+                  <option value="Beverages">Beverages</option>
+                  <option value="Electronics">Electronics</option>
+                  <option value="Other">Other</option>
+                </select>
+                <span class="cs-face">Select Category</span>
+                <span class="cs-arrow">▾</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Product Table -->
+          <div class="table-responsive">
+            <table class="dashboard-table" id="productTable">
+              <thead>
+                <tr>
+                  <th>Product Details</th>
+                  <th>Barcode / SKU</th>
+                  <th>Category</th>
+                  <th>Price</th>
+                  <th>Stock Qty</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="productTableBody">
+                <!-- Injected via JS -->
+              </tbody>
+            </table>
+          </div>
+
+        </section>
+
+
+        <!--PANEL 4: VIEW & MANAGE ORDERS -->
+        <section class="dashboard-panel" id="panelOrders">
+
+          <div class="orders-summary-bar">
+            <div class="kpi-card" style="background: var(--warning-light); border-color: rgba(245, 158, 11, 0.2);">
+              <div class="kpi-info">
+                <p style="color: #b45309;">Pending</p>
+                <h3 id="statOrdersPending" style="color: #b45309;">0</h3>
+              </div>
+            </div>
+            <div class="kpi-card" style="background: var(--accent-light); border-color: rgba(14, 165, 233, 0.2);">
+              <div class="kpi-info">
+                <p style="color: #0369a1;">Processing</p>
+                <h3 id="statOrdersShipping" style="color: #0369a1;">0</h3>
+              </div>
+            </div>
+            <div class="kpi-card" style="background: var(--success-light); border-color: rgba(16, 185, 129, 0.2);">
+              <div class="kpi-info">
+                <p style="color: #047857;">Completed</p>
+                <h3 id="statOrdersCompleted" style="color: #047857;">0</h3>
+              </div>
+            </div>
+          </div>
+
+          <!-- Orders Table -->
+          <div class="table-responsive">
+            <table class="dashboard-table" id="ordersTable">
+              <thead>
+                <tr>
+                  <th>Order ID</th>
+                  <th>Customer</th>
+                  <th>Order Date</th>
+                  <th>Items Summary</th>
+                  <th>Total Price</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="ordersTableBody">
+                <!-- Injected via JS -->
+              </tbody>
+            </table>
+          </div>
+
+        </section>
+
+
+        <!--PANEL 5: CREDIT MANAGEMENT -->
+        <section class="dashboard-panel" id="panelCredit">
+
+          <div class="credit-layout">
+
+            <!-- Left Side: Debtor Registry -->
+            <div class="card-panel" style="gap: 16px;">
+              <div class="panel-title-row"
+                style="display:flex; align-items:center; justify-content:space-between; padding-bottom:14px; margin-bottom: 0;">
+                <div>
+                  <h3>Customer Credits Ledger</h3>
+                  <p>Track store account credit and record debt payments.</p>
+                </div>
+                <button class="btn-primary" id="btnOpenNewCredit" style="font-size:12px; padding: 8px 16px;">
+                  <span>➕</span> Record New Debt
+                </button>
+              </div>
+
+              <!-- Customer lists table -->
+              <div class="table-responsive" style="box-shadow:none; border-radius:var(--radius-md);">
+                <table class="dashboard-table" id="creditTable">
+                  <thead>
+                    <tr>
+                      <th>Customer Name</th>
+                      <th>Contact Phone</th>
+                      <th>Outstanding Debt</th>
+                      <th>Last Updated</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="creditTableBody">
+                    <!-- Injected via JS -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Right Side: Outstanding Total Summary & logs -->
+            <div style="display:flex; flex-direction:column; gap:20px;">
+              <div class="ledger-balance-card">
+                <h4>Total Outstanding Ledger</h4>
+                <h2 id="totalOutstandingLedger">Rs. 0.00</h2>
+                <div class="credit-indicator">
+                  <span>⚠️</span>
+                  <span>Requires monitoring and recovery.</span>
+                </div>
+              </div>
+
+              <div class="card-panel">
+                <div class="panel-title-row" style="padding-bottom: 10px;">
+                  <h4>Credit Activity Logs</h4>
+                </div>
+                <div class="quick-stock-list" id="creditLogs" style="max-height: 250px;">
+                  <!-- Injected via JS -->
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+        </section>
+
+
+        <!-- =============================================
+             PANEL 6: INCOME & EXPENSES
+             ============================================= -->
+        <section class="dashboard-panel" id="panelFinance">
+
+          <div class="analytics-summary-cards">
+            <div class="analytics-card">
+              <span class="analytics-title">💰 Total Income</span>
+              <div class="analytics-value income" id="financeTotalIncome">Rs. 0.00</div>
+            </div>
+            <div class="analytics-card">
+              <span class="analytics-title">💸 Total Expenses</span>
+              <div class="analytics-value expense" id="financeTotalExpenses">Rs. 0.00</div>
+            </div>
+            <div class="analytics-card">
+              <span class="analytics-title">📈 Net Profit Margin</span>
+              <div class="analytics-value profit" id="financeNetProfit">Rs. 0.00</div>
+            </div>
+          </div>
+
+          <!-- Transaction entry splits -->
+          <div class="credit-layout">
+
+            <!-- Left Side: Transaction Registry table -->
+            <div class="card-panel">
+              <div class="panel-title-row">
+                <h3>Transactions Registry</h3>
+                <p>Real-time ledger of orders (Income) and wholesale costs (Expenses).</p>
+              </div>
+
+              <div class="table-responsive" style="box-shadow: none; border-radius: var(--radius-md);">
+                <table class="dashboard-table" id="transactionsTable">
+                  <thead>
+                    <tr>
+                      <th>Date</th>
+                      <th>Category / Reference</th>
+                      <th>Type</th>
+                      <th>Amount</th>
+                      <th>Description</th>
+                    </tr>
+                  </thead>
+                  <tbody id="transactionsTableBody">
+                    <!-- Injected via JS -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Right Side: Forms (Record Income & Record Expense) -->
+            <div style="display:flex; flex-direction:column; gap:20px;">
+
+              <!-- Record Income Form -->
+              <div class="card-panel">
+                <div class="panel-title-row">
+                  <h3>Record Income</h3>
+                  <p>Register cash sales, credit recovery, or other business revenue.</p>
+                </div>
+
+                <form id="recordIncomeForm" style="display:flex; flex-direction:column; gap:14px;">
+                  <div class="form-field">
+                    <label for="incCategory">Income Reference *</label>
+                    <input type="text" id="incCategory" class="input-style"
+                      placeholder="e.g. Cash Sale, Services Rendered" required>
+                  </div>
+
+                  <div class="form-field">
+                    <label for="incAmount">Amount (Rs.) *</label>
+                    <input type="number" id="incAmount" class="input-style" min="1" step="0.5" placeholder="0.00"
+                      required>
+                  </div>
+
+                  <div class="form-field">
+                    <label for="incDesc">Short description</label>
+                    <input type="text" id="incDesc" class="input-style"
+                      placeholder="e.g. Walk-in customer grocery sales">
+                  </div>
+
+                  <button type="submit" class="btn-success" style="margin-top: 8px;">
+                    <span>💰</span> Log Income
+                  </button>
+                </form>
+              </div>
+
+              <!-- Record Expense Form -->
+              <div class="card-panel">
+                <div class="panel-title-row">
+                  <h3>Record Expense</h3>
+                  <p>Register bills, rents, wholesale catalog purchases, or employee costs.</p>
+                </div>
+
+                <form id="recordExpenseForm" style="display:flex; flex-direction:column; gap:14px;">
+                  <div class="form-field">
+                    <label for="expCategory">Expense Reference *</label>
+                    <input type="text" id="expCategory" class="input-style"
+                      placeholder="e.g. Rent, Wholesaler Rice Bales" required>
+                  </div>
+
+                  <div class="form-field">
+                    <label for="expAmount">Amount (Rs.) *</label>
+                    <input type="number" id="expAmount" class="input-style" min="1" step="0.5" placeholder="0.00"
+                      required>
+                  </div>
+
+                  <div class="form-field">
+                    <label for="expDesc">Short description</label>
+                    <input type="text" id="expDesc" class="input-style" placeholder="Wholesale buy of 10 bags basmati">
+                  </div>
+
+                  <button type="submit" class="btn-primary" style="margin-top: 8px;">
+                    <span>💸</span> Log Expense
+                  </button>
+                </form>
+              </div>
+
+            </div>
+
+          </div>
+
+        </section>
+
+      </div>
+
+    </main>
+
+  </div>
+
+
+  <!-- =============================================
+       MODAL 1: EDIT PRODUCT MODAL
+       ============================================= -->
+  <div class="modal-overlay" id="editProductModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h4>Edit Product Details</h4>
+        <button class="btn-close-modal" id="btnCloseEditModal">&times;</button>
+      </div>
+      <form id="editProductForm" style="display:flex; flex-direction:column; gap:16px;">
+        <input type="hidden" id="editProdIndex">
+
+        <div class="form-field">
+          <label for="editProdName">Product Name</label>
+          <input type="text" id="editProdName" class="input-style" required>
+        </div>
+
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px;">
+          <div class="form-field">
+            <label for="editProdPrice">Price (Rs.)</label>
+            <input type="number" id="editProdPrice" class="input-style" min="0.1" step="0.1" required>
+          </div>
+          <div class="form-field">
+            <label for="editProdStock">Stock Quantity</label>
+            <input type="number" id="editProdStock" class="input-style" min="0" required>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" id="btnCancelEdit">Cancel</button>
+          <button type="submit" class="btn-primary">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+
+  <!-- =============================================
+       MODAL 2: RECORD NEW DEBT/CREDIT MODAL
+       ============================================= -->
+  <div class="modal-overlay" id="newCreditModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h4>Record New Debt / Credit Purchase</h4>
+        <button class="btn-close-modal" id="btnCloseCreditModal">&times;</button>
+      </div>
+      <form id="newCreditForm" style="display:flex; flex-direction:column; gap:16px;">
+        <div class="form-field">
+          <label for="credCustomerName">Customer Name *</label>
+          <input type="text" id="credCustomerName" class="input-style" placeholder="e.g. Ramesh Thapa" required>
+        </div>
+
+        <div class="form-field">
+          <label for="credCustomerPhone">Phone Number *</label>
+          <input type="tel" id="credCustomerPhone" class="input-style" placeholder="e.g. 9841000000" required>
+        </div>
+
+        <div class="form-field">
+          <label for="credAmount">Debt Amount (Rs.) *</label>
+          <input type="number" id="credAmount" class="input-style" min="1" placeholder="0.00" required>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" id="btnCancelCredit">Cancel</button>
+          <button type="submit" class="btn-primary">Record Debt</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+
+  <!-- =============================================
+       MODAL 3: RECORD PAYMENT MODAL (REDUCE DEBT)
+       ============================================= -->
+  <div class="modal-overlay" id="recordPaymentModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h4>Record Debt Payment</h4>
+        <button class="btn-close-modal" id="btnClosePayModal">&times;</button>
+      </div>
+      <form id="recordPaymentForm" style="display:flex; flex-direction:column; gap:16px;">
+        <input type="hidden" id="payCustomerIndex">
+
+        <div class="form-field">
+          <label>Customer</label>
+          <input type="text" id="payCustomerName" class="input-style" readonly
+            style="background: var(--bg); color: var(--text-secondary);">
+        </div>
+
+        <div class="form-field">
+          <label>Current Outstanding Balance</label>
+          <input type="text" id="payCurrentBalance" class="input-style" readonly
+            style="background: var(--bg); font-weight:700; color: var(--danger);">
+        </div>
+
+        <div class="form-field">
+          <label for="payAmount">Amount Paid (Rs.) *</label>
+          <input type="number" id="payAmount" class="input-style" min="1" placeholder="e.g. 500" required>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" id="btnCancelPay">Cancel</button>
+          <button type="submit" class="btn-primary">Confirm Payment</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+
+  <!-- =============================================
+       DIALOG 1: ADD PRODUCT SUCCESS POPUP
+       ============================================= -->
+  <div class="cdialog-overlay" id="dialogAddProduct">
+    <div class="cdialog-box type-success">
+      <div class="cdialog-icon type-success">✅</div>
+      <div class="cdialog-title">Product Added Successfully!</div>
+      <div class="cdialog-msg">
+        The product has been saved to your store catalog and is now visible in your inventory.
+      </div>
+      <div class="cdialog-detail" id="dialogAddProductName">—</div>
+      <div class="cdialog-actions single-btn">
+        <button class="btn-cdialog-confirm confirm-success" id="dialogAddProductOk">
+          🛍️ View Inventory
+        </button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- =============================================
+       DIALOG 2: REMOVE PRODUCT WARNING POPUP
+       ============================================= -->
+  <div class="cdialog-overlay" id="dialogDeleteProduct">
+    <div class="cdialog-box type-danger">
+      <div class="cdialog-icon type-danger">🗑️</div>
+      <div class="cdialog-title">Remove Product?</div>
+      <div class="cdialog-msg">
+        This action is <strong>permanent</strong> and cannot be undone.
+        The product will be removed from your catalog and inventory.
+      </div>
+      <div class="cdialog-detail" id="dialogDeleteProductName">—</div>
+      <div class="cdialog-actions">
+        <button class="btn-cdialog-cancel" id="dialogDeleteCancel">Cancel</button>
+        <button class="btn-cdialog-confirm confirm-danger" id="dialogDeleteConfirm">
+          🗑️ Yes, Remove
+        </button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- =============================================
+       DIALOG 3: ORDER STATUS CHANGE POPUP
+       ============================================= -->
+  <div class="cdialog-overlay" id="dialogOrderAction">
+    <div class="cdialog-box type-order">
+      <div class="cdialog-icon type-order" id="dialogOrderIcon">📦</div>
+      <div class="cdialog-title" id="dialogOrderTitle">Update Order Status?</div>
+      <div class="cdialog-msg" id="dialogOrderMsg">
+        Confirm you want to update this order's status.
+      </div>
+      <div class="cdialog-detail" id="dialogOrderDetail">—</div>
+      <div class="cdialog-actions">
+        <button class="btn-cdialog-cancel" id="dialogOrderCancel">Cancel</button>
+        <button class="btn-cdialog-confirm confirm-success" id="dialogOrderConfirm">
+          Confirm
+        </button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- =============================================
+       DIALOG 4: RECORD DEBT / CREDIT POPUP
+       ============================================= -->
+  <div class="cdialog-overlay" id="dialogCreditRecord">
+    <div class="cdialog-box type-warning">
+      <div class="cdialog-icon type-warning">💳</div>
+      <div class="cdialog-title" id="dialogCreditTitle">Record Debt / Credit?</div>
+      <div class="cdialog-msg" id="dialogCreditMsg">
+        You are about to record a new debt entry in the customer credit ledger. Please confirm.
+      </div>
+      <div class="cdialog-detail" id="dialogCreditDetail">—</div>
+      <div class="cdialog-actions">
+        <button class="btn-cdialog-cancel" id="dialogCreditCancel">Cancel</button>
+        <button class="btn-cdialog-confirm confirm-warning" id="dialogCreditConfirm">
+          💳 Confirm Record
+        </button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- =============================================
+       DIALOG 5: INCOME / EXPENSE LOG POPUP
+       ============================================= -->
+  <div class="cdialog-overlay" id="dialogFinanceLog">
+    <div class="cdialog-box type-info" id="dialogFinanceBox">
+      <div class="cdialog-icon type-info" id="dialogFinanceIcon">💰</div>
+      <div class="cdialog-title" id="dialogFinanceTitle">Log Transaction?</div>
+      <div class="cdialog-msg" id="dialogFinanceMsg">
+        Confirm to save this transaction to your business bookkeeping ledger.
+      </div>
+      <div class="cdialog-detail" id="dialogFinanceDetail">—</div>
+      <div class="cdialog-actions">
+        <button class="btn-cdialog-cancel" id="dialogFinanceCancel">Cancel</button>
+        <button class="btn-cdialog-confirm confirm-success" id="dialogFinanceConfirm">
+          ✅ Confirm &amp; Log
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notification Popup Container -->
+  <div class="notif-container" id="notifContainer" aria-live="polite" aria-atomic="false"></div>
+
+  <!-- Dashboard interactive script -->
+  <script src="js/language.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="ShopHub — Browse nearby shops and order from local vendors in seconds. No login required until checkout.">
+  <title>ShopHub — Shop From Nearby Stores</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="css/landing.css">
+  <link rel="stylesheet" href="css/customer.css">
+</head>
+
+<body>
+
+  <!-- ===== HEADER / NAVBAR ===== -->
+  <header id="mainHeader">
+    <div class="header-inner">
+
+      <a href="index.html" class="logo" aria-label="ShopHub Home">
+        <span class="logo-icon">🛍</span>
+        <span class="logo-text">Shop<span class="logo-accent">Hub</span></span>
+      </a>
+
+      <nav aria-label="Main navigation">
+        <a href="#shops" class="nav-link" data-i18n="browse_shops">Browse Shops</a>
+        <a href="#categories" class="nav-link" data-i18n="categories">Categories</a>
+
+        <!-- Cart Trigger Button -->
+        <button class="cart-trigger" id="cartTrigger" aria-label="View Shopping Cart">
+          <span class="cart-icon">🛒</span>
+          <span class="cart-text">Cart</span>
+          <span class="cart-count-badge" id="cartCountBadge">0</span>
+        </button>
+
+        <a href="login.html" class="nav-link" data-i18n="login">Login</a>
+        <a href="register.html" class="btn-nav" id="registerBtn" data-i18n="get_started">Get Started</a>
+      </nav>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+    </div>
+
+    <!-- Mobile nav -->
+    <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
+      <a href="#shops" class="nav-link" data-i18n="browse_shops">Browse Shops</a>
+      <a href="#categories" class="nav-link" data-i18n="categories">Categories</a>
+      <button class="cart-trigger" id="cartTriggerMobile" aria-label="View Shopping Cart" style="margin:6px 16px;">
+        <span class="cart-icon">🛒</span>
+        <span class="cart-text">Cart</span>
+        <span class="cart-count-badge" id="cartCountBadge">0</span>
+      </button>
+      <a href="login.html" class="nav-link" data-i18n="login">Login</a>
+      <a href="register.html" class="btn-nav" data-i18n="get_started">Get Started</a>
+    </nav>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="hero-bg">
+      <div class="blob blob-1"></div>
+      <div class="blob blob-2"></div>
+      <div class="blob blob-3"></div>
+    </div>
+
+    <div class="hero-content">
+      <span class="hero-badge" data-i18n="live_badge">🚀 Now live in your city</span>
+      <h1 id="heroTitle" data-i18n="hero_title">Shop From Nearby Stores</h1>
+      <p class="hero-sub" data-i18n="hero_sub">Discover local shops, browse products, and order fast. No login required
+        until checkout.</p>
+
+      <!-- Search Bar -->
+      <div class="search-wrap">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input id="search" type="text" placeholder="Search shops, products or categories…"
+            data-i18n="search_placeholder" autocomplete="off" aria-label="Search shops">
+          <button id="searchBtn" class="search-btn" data-i18n="search_btn">Search</button>
+        </div>
+        <div class="search-tags" aria-label="Quick filters">
+          <button class="tag active" data-filter="all" data-i18n="all">All</button>
+          <button class="tag" data-filter="Groceries" data-i18n="groceries">Groceries</button>
+          <button class="tag" data-filter="General Store" data-i18n="general_store">General</button>
+          <button class="tag" data-filter="Mixed" data-i18n="mixed">Mixed</button>
+          <button class="tag" data-filter="Electronics" data-i18n="electronics">Electronics</button>
+        </div>
+      </div>
+    </div>
+
+
+  </section>
+
+  <!-- ===== CATEGORIES ===== -->
+  <section class="categories" id="categories" aria-labelledby="catTitle">
+    <div class="section-inner">
+      <div class="section-header">
+        <h2 id="catTitle" data-i18n="shop_by_cat">Shop by Category</h2>
+        <p data-i18n="shop_by_cat_sub">Find exactly what you need from our wide range of stores</p>
+      </div>
+      <div class="cat-grid" id="catGrid">
+        <button class="cat-card active" data-filter="all">
+          <span class="cat-emoji">🛒</span>
+          <span data-i18n="all_shops">All Shops</span>
+        </button>
+        <button class="cat-card" data-filter="Groceries">
+          <span class="cat-emoji">🥦</span>
+          <span data-i18n="groceries">Groceries</span>
+        </button>
+        <button class="cat-card" data-filter="General Store">
+          <span class="cat-emoji">🏪</span>
+          <span data-i18n="general_store">General Store</span>
+        </button>
+        <button class="cat-card" data-filter="Mixed">
+          <span class="cat-emoji">🛍</span>
+          <span data-i18n="mixed">Mixed</span>
+        </button>
+        <button class="cat-card" data-filter="Electronics">
+          <span class="cat-emoji">💻</span>
+          <span data-i18n="electronics">Electronics</span>
+        </button>
+        <button class="cat-card" data-filter="Bakery">
+          <span class="cat-emoji">🥐</span>
+          <span data-i18n="bakery">Bakery</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PARTNER SHOPS ===== -->
+  <section class="shops" id="shops" aria-labelledby="shopsTitle">
+    <div class="section-inner">
+      <div class="section-header">
+        <h2 id="shopsTitle" data-i18n="nearby_shops">Nearby Partner Shops</h2>
+        <p data-i18n="nearby_shops_sub">Directly ordering from local neighborhood sellers</p>
+      </div>
+
+      <div class="sort-row">
+        <span class="result-count" id="resultCount">Showing all shops</span>
+        <select id="sortSelect" class="sort-select" aria-label="Sort shops">
+          <option value="default">Sort: Default</option>
+          <option value="name">Sort: Name A–Z</option>
+        </select>
+      </div>
+
+      <div class="shop-grid" id="shopGrid" role="list" aria-label="Shop listings"></div>
+
+      <div class="empty-state" id="emptyState" hidden>
+        <span class="empty-icon">🔎</span>
+        <h3>No shops found</h3>
+        <p>Try a different keyword or category</p>
+        <button class="btn-primary" id="resetBtn">Clear Search</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SHOP DETAIL VIEW ===== -->
+  <section class="shop-view-section" id="shopViewSection" hidden>
+    <div class="section-inner">
+
+      <!-- Banner/Header Card -->
+      <div class="shop-banner-card">
+        <button class="btn-back" id="backToShopsBtn" data-i18n="back_to_shops">← Back to Shops</button>
+        <div class="shop-banner-info">
+          <div class="shop-banner-emoji" id="shopViewEmoji">🏪</div>
+          <div>
+            <h2 id="shopViewName">Shop Name</h2>
+            <span class="shop-banner-badge" id="shopViewCategory">Category</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Shop Products Toolbar -->
+      <div class="shop-products-toolbar">
+        <h3 data-i18n="products_title">Products</h3>
+        <div class="product-search-box">
+          <span class="search-icon">🔍</span>
+          <input id="productSearch" type="text" placeholder="Search products in this store…"
+            data-i18n="search_store_products" autocomplete="off" aria-label="Search products">
+        </div>
+      </div>
+
+      <!-- Products Grid -->
+      <div class="product-grid" id="productGrid" role="list" aria-label="Product listings"></div>
+
+      <!-- Product Empty State -->
+      <div class="empty-state" id="productEmptyState" hidden>
+        <span class="empty-icon">📦</span>
+        <h3 data-i18n="no_products_found">No products found</h3>
+        <p data-i18n="try_diff_product">Try searching for a different product name</p>
+      </div>
+
+    </div>
+  </section>
+  <footer class="footer">
+    <div class="footer-inner">
+
+      <div class="footer-brand">
+        <span class="logo-text">
+          Shop<span class="logo-accent">Hub</span>
+        </span>
+      </div>
+
+      <div class="footer-links">
+
+        <div>
+          <h4>Platform</h4>
+          <a href="#">Browse Shops</a>
+          <a href="#">For Vendors</a>
+          <a href="#">Pricing</a>
+        </div>
+
+        <div>
+          <h4>Company</h4>
+          <a href="#">About</a>
+          <a href="#">Blog</a>
+          <a href="#">Contact</a>
+        </div>
+
+        <div>
+          <h4>Legal</h4>
+          <a href="#">Privacy</a>
+          <a href="#">Terms</a>
+        </div>
+
+      </div>
+
+      <div class="footer-contact">
+        <h4>Contact</h4>
+        <p>Kathmandu, Nepal</p>
+        <p>+977 98XXXXXXXX</p>
+        <p>support@shophub.com</p>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2024 ShopHub. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast" role="alert" aria-live="polite"></div>
+
+  <!-- ===== SLIDE-OVER CART DRAWER ===== -->
+  <div class="cart-drawer-overlay" id="cartDrawerOverlay">
+    <div class="cart-drawer" id="cartDrawer">
+      <div class="cart-drawer-header">
+        <div class="cart-header-title">
+          <span class="cart-header-icon" style="font-size:22px;">🛒</span>
+          <h3>My Shopping Cart</h3>
+        </div>
+        <button class="btn-close-cart" id="btnCloseCart" aria-label="Close shopping cart">&times;</button>
+      </div>
+
+      <div class="cart-drawer-body" id="cartDrawerBody">
+        <!-- Cart items injected dynamically via JS -->
+      </div>
+
+      <div class="cart-drawer-footer" id="cartDrawerFooter">
+        <div class="cart-summary">
+          <div class="summary-row">
+            <span>Items Subtotal</span>
+            <strong id="cartSubtotal">Rs. 0</strong>
+          </div>
+          <div class="summary-row">
+            <span>Delivery Fee</span>
+            <strong id="cartDeliveryFee">Rs. 50</strong>
+          </div>
+          <div class="summary-row total">
+            <span>Total Payable</span>
+            <strong id="cartTotal">Rs. 50</strong>
+          </div>
+        </div>
+
+        <button class="btn-primary btn-checkout" id="btnCheckout">
+          <span>🛍️</span>
+          <span>Proceed to Checkout</span>
+        </button>
+
+        <button class="btn-clear-cart" id="btnClearCart">
+          <span>🗑️</span>
+          <span>Clear Cart</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/language.js"></script>
+  <script src="js/landing.js"></script>
+  <script src="js/customer.js"></script>
+</body>
+
+</html>

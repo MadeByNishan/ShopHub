@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Create your ShopHub account — Join as a customer or register your store as a vendor.">
+  <title>Register — ShopHub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+
+<body>
+
+  <!-- Background blobs -->
+  <div class="auth-bg">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+  </div>
+
+  <!-- Top bar -->
+  <header class="auth-header">
+    <a href="index.html" class="logo">
+      <span class="logo-icon">🛍</span>
+      <span class="logo-text">Shop<span class="logo-accent">Hub</span></span>
+    </a>
+    <a href="index.html" class="back-link" data-i18n="back_to_home">
+      <span class="back-icon">←</span>
+      <span>Back to Home</span>
+    </a>
+  </header>
+
+  <!-- Card -->
+  <main class="auth-main">
+    <div class="auth-card auth-card--wide" id="authCard">
+
+      <!-- Left panel -->
+      <div class="auth-panel" id="sidePanel">
+        <!-- Content changes based on role, set by JS -->
+        <div class="panel-content" id="panelContent">
+          <div class="panel-icon" id="panelIcon">🛍</div>
+          <h2 id="panelTitle" data-i18n="join_as_customer">Join as a Customer</h2>
+          <p id="panelDesc" data-i18n="join_customer_desc">Shop from hundreds of local vendors near you — fast, easy, and free.</p>
+        </div>
+
+        <div class="panel-logo">
+          <span class="logo-icon">🛍</span>
+          <span class="logo-text">Shop<span class="logo-accent">Hub</span></span>
+        </div>
+
+        <div class="panel-illustration" id="panelIllustration">🛍</div>
+      </div>
+
+      <!-- Right form panel -->
+      <div class="auth-form-wrap">
+
+        <div class="form-header">
+          <h1 data-i18n="create_account">Create Account</h1>
+          <p data-i18n="register_subtitle">Select who you are and fill in your details</p>
+        </div>
+
+        <!-- Role selector -->
+        <div class="role-selector" role="group" aria-label="Account type">
+          <button class="role-btn active" id="roleCustomer" data-role="customer" aria-pressed="true">
+            <span class="role-label" data-i18n="customer">Customer</span>
+          </button>
+          <button class="role-btn" id="roleVendor" data-role="vendor" aria-pressed="false">
+            <span class="role-label" data-i18n="vendor">Vendor</span>
+          </button>
+        </div>
+
+        <div class="role-hint" id="roleHint">
+          Registering as a <strong>Customer</strong>
+        </div>
+
+        <!-- ── STEP INDICATOR ── -->
+        <div class="steps" id="steps" aria-label="Registration steps">
+          <div class="step active" id="step1Dot"><span>1</span><small data-i18n="step1">Account</small></div>
+          <div class="step-line"></div>
+          <div class="step" id="step2Dot"><span>2</span><small id="step2Label" data-i18n="step2">Personal</small></div>
+          <div class="step-line" id="vendorLine" hidden></div>
+          <div class="step" id="step3Dot" hidden><span>3</span><small data-i18n="step3">Store</small></div>
+        </div>
+
+        <!-- ── STEP 1: Account Details ── -->
+        <form class="auth-form step-form active" id="step1Form" novalidate>
+
+          <div class="form-row">
+            <div class="field-group">
+              <label for="regFirstName" data-i18n="first_name">First Name</label>
+              <div class="input-wrap">
+                <input type="text" id="regFirstName" placeholder="First name" data-i18n="placeholder_first_name" required autocomplete="given-name">
+              </div>
+              <span class="field-error" id="firstNameError"></span>
+            </div>
+            <div class="field-group">
+              <label for="regLastName" data-i18n="last_name">Last Name</label>
+              <div class="input-wrap">
+                <input type="text" id="regLastName" placeholder="Last name" data-i18n="placeholder_last_name" required autocomplete="family-name">
+              </div>
+              <span class="field-error" id="lastNameError"></span>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="regEmail" data-i18n="email_address">Email Address</label>
+            <div class="input-wrap">
+              <input type="email" id="regEmail" placeholder="you@example.com" data-i18n="placeholder_email" required autocomplete="email">
+            </div>
+            <span class="field-error" id="regEmailError"></span>
+          </div>
+
+          <div class="field-group">
+            <label for="regPhone" data-i18n="phone">Phone Number</label>
+            <div class="input-wrap">
+              <input type="tel" id="regPhone" placeholder="+977 98XXXXXXXX" data-i18n="placeholder_phone" required autocomplete="tel">
+            </div>
+            <span class="field-error" id="regPhoneError"></span>
+          </div>
+
+          <div class="field-group">
+            <label for="regPassword" data-i18n="password">Password</label>
+            <div class="input-wrap">
+              <input type="password" id="regPassword" placeholder="Min. 8 characters" data-i18n="placeholder_password" required
+                autocomplete="new-password">
+              <button type="button" class="toggle-pw" id="togglePw1" aria-label="Show password">👁</button>
+            </div>
+            <div class="pw-strength" id="pwStrength">
+              <div class="pw-bar" id="pwBar"></div>
+            </div>
+            <span class="pw-label" id="pwLabel"></span>
+            <span class="field-error" id="regPwError"></span>
+          </div>
+
+          <div class="field-group">
+            <label for="regConfirm" data-i18n="confirm_password">Confirm Password</label>
+            <div class="input-wrap">
+              <input type="password" id="regConfirm" placeholder="Re-enter password" data-i18n="placeholder_confirm" required
+                autocomplete="new-password">
+              <button type="button" class="toggle-pw" id="togglePw2" aria-label="Show confirm password">👁</button>
+            </div>
+            <span class="field-error" id="regConfirmError"></span>
+          </div>
+
+          <button type="submit" class="btn-submit" id="step1Btn" data-i18n="next">
+            Continue →
+          </button>
+
+          <p class="switch-link">
+            <span data-i18n="already_have_account">Already have an account?</span>
+            <a href="login.html" data-i18n="login">Sign in →</a>
+          </p>
+
+        </form>
+
+        <!-- ── STEP 2 (Customer): Personal Info ── -->
+        <form class="auth-form step-form" id="step2CustomerForm" novalidate>
+
+          <div class="field-group">
+            <label for="custAddress" data-i18n="delivery_address">Delivery Address</label>
+            <div class="input-wrap">
+              <input type="text" id="custAddress" placeholder="Street, City" data-i18n="placeholder_address" required>
+            </div>
+            <span class="field-error" id="custAddressError"></span>
+          </div>
+
+          <div class="form-row">
+            <div class="field-group">
+              <label for="custCity" data-i18n="city">City</label>
+              <div class="input-wrap">
+                <input type="text" id="custCity" placeholder="Kathmandu" data-i18n="placeholder_city" required>
+              </div>
+            </div>
+            <div class="field-group">
+              <label for="custZip" data-i18n="zip_postal">ZIP / Postal</label>
+              <div class="input-wrap">
+                <input type="text" id="custZip" placeholder="44600" data-i18n="placeholder_zip">
+              </div>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label><span data-i18n="gender_label">Gender</span> <span class="optional" data-i18n="optional_label">(optional)</span></label>
+            <div class="radio-group">
+              <label class="radio-label">
+                <input type="radio" name="gender" value="male">
+                <span data-i18n="male">Male</span>
+              </label>
+              <label class="radio-label">
+                <input type="radio" name="gender" value="female">
+                <span data-i18n="female">Female</span>
+              </label>
+              <label class="radio-label">
+                <input type="radio" name="gender" value="other">
+                <span data-i18n="other">Other</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="checkbox-row">
+            <label class="checkbox-label">
+              <input type="checkbox" id="custTerms" required>
+              <span class="checkbox-custom"></span>
+              <span data-i18n="agree_terms">I agree to the Terms of Service and Privacy Policy</span>
+            </label>
+          </div>
+          <span class="field-error" id="custTermsError"></span>
+
+          <div class="btn-row">
+            <button type="button" class="btn-back" id="backStep2Customer" data-i18n="back">← Back</button>
+            <button type="submit" class="btn-submit" id="step2CustomerBtn" data-i18n="create_account_btn">Create Account 🎉</button>
+          </div>
+
+        </form>
+
+        <!-- ── STEP 2 (Vendor): Business Info ── -->
+        <form class="auth-form step-form" id="step2VendorForm" novalidate>
+
+          <div class="field-group">
+            <label for="shopName" data-i18n="shop_name_label">Shop / Business Name</label>
+            <div class="input-wrap">
+              <input type="text" id="shopName" placeholder="e.g. Fresh Mart" data-i18n="placeholder_shop_name" required>
+            </div>
+            <span class="field-error" id="shopNameError"></span>
+          </div>
+
+          <div class="field-group">
+            <label for="shopCategory" data-i18n="business_category_label">Business Category</label>
+            <div class="input-wrap input-wrap--select">
+              <select id="shopCategory" required>
+                <option value="" disabled selected data-i18n="select_category">Select a category</option>
+                <option value="Groceries" data-i18n="groceries">Groceries</option>
+                <option value="General Store" data-i18n="general_store">General Store</option>
+                <option value="Electronics" data-i18n="electronics">Electronics</option>
+                <option value="Bakery" data-i18n="bakery">Bakery</option>
+                <option value="Clothing" data-i18n="clothing">Clothing</option>
+                <option value="Pharmacy" data-i18n="pharmacy">Pharmacy</option>
+                <option value="Restaurant" data-i18n="restaurant">Restaurant / Food</option>
+                <option value="Mixed" data-i18n="mixed">Mixed / Other</option>
+              </select>
+            </div>
+            <span class="field-error" id="shopCatError"></span>
+          </div>
+
+          <div class="field-group">
+            <label for="shopAddress" data-i18n="shop_address_label">Shop Address</label>
+            <div class="input-wrap">
+              <input type="text" id="shopAddress" placeholder="Full shop address" data-i18n="placeholder_shop_address" required>
+            </div>
+            <span class="field-error" id="shopAddressError"></span>
+          </div>
+
+          <div class="field-group">
+            <label for="shopDesc"><span data-i18n="shop_desc_label">Shop Description</span> <span class="optional" data-i18n="optional_label">(optional)</span></label>
+            <div class="input-wrap input-wrap--textarea">
+              <textarea id="shopDesc" rows="3" placeholder="Tell customers what you sell…" data-i18n="placeholder_shop_desc"></textarea>
+            </div>
+          </div>
+
+          <div class="checkbox-row">
+            <label class="checkbox-label">
+              <input type="checkbox" id="vendorTerms" required>
+              <span class="checkbox-custom"></span>
+              <span data-i18n="agree_vendor_terms">I agree to the Vendor Terms and Privacy Policy</span>
+            </label>
+          </div>
+          <span class="field-error" id="vendorTermsError"></span>
+
+          <div class="btn-row">
+            <button type="button" class="btn-back" id="backStep2Vendor" data-i18n="back">← Back</button>
+            <button type="submit" class="btn-submit" id="step2VendorBtn" data-i18n="register_store_btn">Register Store</button>
+          </div>
+
+        </form>
+
+        <!-- ── SUCCESS STATE ── -->
+        <div class="success-state" id="successState" hidden>
+          <div class="success-icon">🎉</div>
+          <h2 id="successTitle" data-i18n="customer_success_title">Account Created!</h2>
+          <p id="successMsg" data-i18n="customer_success_msg">Welcome to ShopHub. You're ready to start shopping.</p>
+          <a href="login.html" class="btn-submit" id="successLoginLink" data-i18n="go_to_login"
+            style="display:inline-block;text-decoration:none;text-align:center;margin-top:8px;">
+            Go to Login →
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="alert" aria-live="polite"></div>
+
+  <script src="js/language.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+
+</html>

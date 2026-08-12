@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Super Admin Control Panel — ShopHub Multi-vendor Retail Management System.">
+  <title>Super Admin — ShopHub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+
+<body>
+
+  <div class="app-container" id="appContainer">
+
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <a href="index.html" class="sidebar-logo">
+          <span class="logo-icon"></span>
+          <span class="logo-text">Shop<span class="logo-accent">Hub</span></span>
+        </a>
+
+      </div>
+
+      <div class="profile-card">
+        <div class="profile-avatar" id="adminAvatar">A</div>
+        <div class="profile-info">
+          <h4 id="adminName">Admin Panel</h4>
+          <p>Platform Controller</p>
+        </div>
+      </div>
+
+      <ul class="sidebar-nav">
+        <li class="nav-section-label">Main</li>
+
+        <li class="nav-item active" data-target="panelOverview" id="navOverview">
+          <a href="#">
+            <span class="nav-icon"></span>
+            Overview
+          </a>
+        </li>
+        <li class="nav-item" data-target="panelShops" id="navShops">
+          <a href="#">
+            <span class="nav-icon"></span>
+            Monitor Shops
+          </a>
+        </li>
+
+        <li class="nav-section-label">Analytics</li>
+
+        <li class="nav-item" data-target="panelProducts" id="navProducts">
+          <a href="#">
+            <span class="nav-icon"></span>
+            Product Monitor
+          </a>
+        </li>
+        <li class="nav-item" data-target="panelReviews" id="navReviews">
+          <a href="#">
+            <span class="nav-icon"></span>
+            Reviews & Feedback
+          </a>
+        </li>
+        <li class="nav-item" data-target="panelUsers" id="navUsers">
+          <a href="#">
+            <span class="nav-icon"></span>
+            Users & Shops
+          </a>
+        </li>
+      </ul>
+
+      <div class="sidebar-footer">
+        <a href="login.html" class="btn-logout" id="logoutBtn">
+          <span></span> Sign Out
+        </a>
+      </div>
+    </aside>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <div class="main-content">
+
+      <!-- Top Header -->
+      <header class="top-header">
+        <div class="header-left">
+          <button class="btn-back-overview" id="btnBackOverview" title="Back to Overview">
+            <span class="back-icon">←</span>
+            <span>Back to Overview</span>
+          </button>
+          <div class="header-title" id="headerTitle">Overview</div>
+          <div class="header-breadcrumb">ShopHub &rsaquo; <strong id="headerBreadcrumb">Dashboard</strong></div>
+        </div>
+        <div class="header-right">
+          <a href="index.html" class="btn-home">
+            <span class="back-icon">←</span>
+            <span>Storefront</span>
+          </a>
+          <div class="header-search">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="globalSearch" placeholder="Search shops, products, users…" autocomplete="off">
+          </div>
+
+          <!-- Notification Bell -->
+          <div class="notif-btn-wrap" id="notifBtnWrap">
+            <button class="icon-btn" id="notifBtn" title="Notifications" aria-haspopup="true" aria-expanded="false">
+              🔔
+              <span class="notif-badge hidden" id="notifBadge">0</span>
+            </button>
+
+            <!-- Notification Dropdown -->
+            <div class="notif-dropdown" id="notifDropdown" role="dialog" aria-label="Notifications">
+              <div class="notif-dropdown-header">
+                <div class="notif-dropdown-title">
+                  <span class="bell-icon">🔔</span>
+                  Notifications <span id="notifUnreadLabel"
+                    style="font-size:11px;font-weight:600;color:var(--text-muted);"></span>
+                </div>
+                <button class="notif-mark-all" id="notifMarkAll">Mark all read</button>
+              </div>
+              <div class="notif-list" id="notifList">
+                <!-- Injected via JS -->
+              </div>
+              <div class="notif-dropdown-footer">
+                <a href="#" id="notifViewAll">View all activity →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Content Area -->
+      <div class="content-area">
+
+        <!-- ══════════════════════════════════════
+             PANEL 1: OVERVIEW
+        ══════════════════════════════════════ -->
+        <section class="dashboard-panel active" id="panelOverview">
+
+          <!-- Hero Banner -->
+          <div class="admin-hero">
+            <div class="hero-text">
+              <h2>Welcome back, Super Admin </h2>
+              <p>Here's what's happening across your platform today.</p>
+              <div class="hero-meta">
+                <span class="hero-meta-badge"> Platform Online</span>
+                <span class="hero-meta-badge"> <span id="todayDate"></span></span>
+                <span class="hero-meta-badge"> Live Data</span>
+              </div>
+            </div>
+            <div class="hero-illustration">🛒</div>
+          </div>
+
+          <!-- KPI Cards -->
+          <div class="kpi-grid">
+            <div class="kpi-card" data-target="panelShops">
+              <div class="kpi-icon-wrap kpi-icon-purple">🏪</div>
+              <div class="kpi-info">
+                <p>Total Shops</p>
+                <h3 id="statTotalShops">0</h3>
+                <span class="kpi-change up">↑ +3 this week</span>
+              </div>
+            </div>
+            <div class="kpi-card" data-target="panelUsers">
+              <div class="kpi-icon-wrap kpi-icon-cyan">👤</div>
+              <div class="kpi-info">
+                <p>Registered Users</p>
+                <h3 id="statTotalUsers">0</h3>
+                <span class="kpi-change up">↑ +12 this week</span>
+              </div>
+            </div>
+            <div class="kpi-card" data-target="panelProducts">
+              <div class="kpi-icon-wrap kpi-icon-gold">📦</div>
+              <div class="kpi-info">
+                <p>Listed Products</p>
+                <h3 id="statTotalProducts">0</h3>
+                <span class="kpi-change up">↑ +28 today</span>
+              </div>
+            </div>
+            <div class="kpi-card" data-target="panelReviews">
+              <div class="kpi-icon-wrap kpi-icon-green">⭐</div>
+              <div class="kpi-info">
+                <p>Avg. Shop Rating</p>
+                <h3 id="statAvgRating">0.0</h3>
+                <span class="kpi-change up">↑ +0.2 this month</span>
+              </div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-icon-wrap kpi-icon-rose">⚠️</div>
+              <div class="kpi-info">
+                <p>Flagged Items</p>
+                <h3 id="statFlagged">0</h3>
+                <span class="kpi-change down">↑ needs attention</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Two-column: Shop registrations chart + Top rated shops -->
+          <div class="two-col">
+
+            <!-- Shop Registrations chart -->
+            <div class="card">
+              <div class="card-header">
+                <span class="card-title"><span class="card-title-icon">📈</span> Shop Registrations</span>
+                <span style="font-size:12px;color:var(--text-muted);">Last 7 days</span>
+              </div>
+              <div class="card-body-padded">
+                <div class="chart-bars" id="registrationChart"></div>
+                <div class="chart-labels" id="registrationLabels"></div>
+              </div>
+            </div>
+
+            <!-- Category breakdown -->
+            <div class="card">
+              <div class="card-header">
+                <span class="card-title"><span class="card-title-icon">🗂️</span> Product Categories</span>
+              </div>
+              <div class="card-body-padded" style="display:flex;flex-direction:column;gap:14px;">
+                <div class="progress-wrap">
+                  <div class="progress-label"><span>🥫 Groceries</span><span id="catGrocPct">0%</span></div>
+                  <div class="progress-bar">
+                    <div class="progress-fill" id="catGrocBar" style="width:0%"></div>
+                  </div>
+                </div>
+                <div class="progress-wrap">
+                  <div class="progress-label"><span>🍞 Bakery</span><span id="catBakePct">0%</span></div>
+                  <div class="progress-bar">
+                    <div class="progress-fill gold" id="catBakeBar" style="width:0%"></div>
+                  </div>
+                </div>
+                <div class="progress-wrap">
+                  <div class="progress-label"><span>🥤 Beverages</span><span id="catBevPct">0%</span></div>
+                  <div class="progress-bar">
+                    <div class="progress-fill cyan" id="catBevBar" style="width:0%"></div>
+                  </div>
+                </div>
+                <div class="progress-wrap">
+                  <div class="progress-label"><span>💡 Electronics</span><span id="catElecPct">0%</span></div>
+                  <div class="progress-bar">
+                    <div class="progress-fill green" id="catElecBar" style="width:0%"></div>
+                  </div>
+                </div>
+                <div class="progress-wrap">
+                  <div class="progress-label"><span>🛒 General Store</span><span id="catGenPct">0%</span></div>
+                  <div class="progress-bar">
+                    <div class="progress-fill" id="catGenBar" style="width:0%;background:var(--gradient-rose)"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Recent Activity -->
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title"><span class="card-title-icon">🕐</span> Recent Activity</span>
+            </div>
+            <div class="card-body">
+              <table class="data-table" id="activityTable">
+                <thead>
+                  <tr>
+                    <th>Event</th>
+                    <th>Shop / User</th>
+                    <th>Type</th>
+                    <th>Time</th>
+                  </tr>
+                </thead>
+                <tbody id="activityTableBody">
+                  <!-- Injected via JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+        </section>
+
+
+        <!-- ══════════════════════════════════════
+             PANEL 2: MONITOR SHOPS
+        ══════════════════════════════════════ -->
+        <section class="dashboard-panel" id="panelShops">
+
+          <div class="section-header">
+            <div>
+              <div class="section-title">Monitor Shops</div>
+              <div class="section-subtitle">Track all registered vendor shops on the platform</div>
+            </div>
+            <div class="filter-bar">
+              <input type="text" class="filter-input" id="shopSearch" placeholder="🔍 Search shops…">
+              <select class="filter-input" id="shopStatusFilter">
+                <option value="all">All Status</option>
+                <option value="active">Active</option>
+                <option value="pending">Pending</option>
+                <option value="suspended">Suspended</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-body">
+              <table class="data-table" id="shopsTable">
+                <thead>
+                  <tr>
+                    <th>Shop</th>
+                    <th>Owner</th>
+                    <th>Category</th>
+                    <th>Products</th>
+                    <th>Rating</th>
+                    <th>Revenue</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="shopsTableBody">
+                  <!-- Injected via JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+        </section>
+
+
+        <!-- ══════════════════════════════════════
+             PANEL 3: PRODUCT MONITOR
+        ══════════════════════════════════════ -->
+        <section class="dashboard-panel" id="panelProducts">
+
+          <div class="section-header">
+            <div>
+              <div class="section-title">Product Monitor</div>
+              <div class="section-subtitle">Review and moderate all products listed by vendors</div>
+            </div>
+            <div class="filter-bar">
+              <input type="text" class="filter-input" id="productSearch" placeholder="🔍 Search products…">
+              <select class="filter-input" id="productCategoryFilter">
+                <option value="all">All Categories</option>
+                <option value="Groceries">Groceries</option>
+                <option value="General Store">General Store</option>
+                <option value="Bakery">Bakery</option>
+                <option value="Beverages">Beverages</option>
+                <option value="Electronics">Electronics</option>
+                <option value="Other">Other</option>
+              </select>
+              <select class="filter-input" id="productStatusFilter">
+                <option value="all">All Status</option>
+                <option value="approved">Approved</option>
+                <option value="pending">Pending</option>
+                <option value="flagged">Flagged</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Stats row -->
+          <div class="kpi-grid" style="grid-template-columns:repeat(3,1fr)">
+            <div class="kpi-card">
+              <div class="kpi-icon-wrap kpi-icon-green">✅</div>
+              <div class="kpi-info">
+                <p>Approved</p>
+                <h3 id="statProdApproved">0</h3>
+              </div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-icon-wrap kpi-icon-gold">⏳</div>
+              <div class="kpi-info">
+                <p>Pending Review</p>
+                <h3 id="statProdPending">0</h3>
+              </div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-icon-wrap kpi-icon-rose">🚩</div>
+              <div class="kpi-info">
+                <p>Flagged</p>
+                <h3 id="statProdFlagged">0</h3>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title"><span class="card-title-icon">📦</span> All Listed Products</span>
+            </div>
+            <div class="product-monitor-grid" id="productMonitorGrid">
+              <!-- Injected via JS -->
+            </div>
+          </div>
+
+        </section>
+
+
+        <!-- ══════════════════════════════════════
+             PANEL 4: REVIEWS & FEEDBACK
+        ══════════════════════════════════════ -->
+        <section class="dashboard-panel" id="panelReviews">
+
+          <div class="section-header">
+            <div>
+              <div class="section-title">Reviews & Feedback</div>
+              <div class="section-subtitle">Customer reviews and feedback across all shops</div>
+            </div>
+            <div class="filter-bar">
+              <input type="text" class="filter-input" id="reviewSearch" placeholder="🔍 Search reviews…">
+              <select class="filter-input" id="reviewRatingFilter">
+                <option value="all">All Ratings</option>
+                <option value="5">⭐⭐⭐⭐⭐ 5 Stars</option>
+                <option value="4">⭐⭐⭐⭐ 4 Stars</option>
+                <option value="3">⭐⭐⭐ 3 Stars</option>
+                <option value="2">⭐⭐ 2 Stars</option>
+                <option value="1">⭐ 1 Star</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Rating Overview -->
+          <div class="two-col">
+            <div class="card">
+              <div class="card-header">
+                <span class="card-title"><span class="card-title-icon">⭐</span> Rating Distribution</span>
+              </div>
+              <div class="card-body-padded" id="ratingDistribution"
+                style="display:flex;flex-direction:column;gap:14px;">
+                <!-- Injected via JS -->
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header">
+                <span class="card-title"><span class="card-title-icon">🏆</span> Top Rated Shops</span>
+              </div>
+              <div class="card-body">
+                <table class="data-table" id="topRatedTable">
+                  <thead>
+                    <tr>
+                      <th>#</th>
+                      <th>Shop</th>
+                      <th>Rating</th>
+                      <th>Reviews</th>
+                    </tr>
+                  </thead>
+                  <tbody id="topRatedTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- All Reviews -->
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title"><span class="card-title-icon">💬</span> All Customer Reviews</span>
+              <span style="font-size:12px;color:var(--text-muted)" id="reviewCount">0 reviews</span>
+            </div>
+            <div class="review-list" id="reviewsList">
+              <!-- Injected via JS -->
+            </div>
+          </div>
+
+        </section>
+
+
+        <!-- ══════════════════════════════════════
+             PANEL 5: USERS & SHOPS
+        ══════════════════════════════════════ -->
+        <section class="dashboard-panel" id="panelUsers">
+
+          <div class="section-header">
+            <div>
+              <div class="section-title">Users & Shops</div>
+              <div class="section-subtitle">All registered platform users and vendor accounts</div>
+            </div>
+          </div>
+
+          <!-- Summary KPIs -->
+          <div class="kpi-grid" style="grid-template-columns:repeat(4,1fr)">
+            <div class="kpi-card">
+              <div class="kpi-icon-wrap kpi-icon-purple">👥</div>
+              <div class="kpi-info">
+                <p>Total Users</p>
+                <h3 id="statUsersTotal">0</h3>
+              </div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-icon-wrap kpi-icon-cyan">🏪</div>
+              <div class="kpi-info">
+                <p>Active Shops</p>
+                <h3 id="statShopsActive">0</h3>
+              </div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-icon-wrap kpi-icon-gold">⏳</div>
+              <div class="kpi-info">
+                <p>Pending Shops</p>
+                <h3 id="statShopsPending">0</h3>
+              </div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-icon-wrap kpi-icon-rose">🚫</div>
+              <div class="kpi-info">
+                <p>Suspended</p>
+                <h3 id="statShopsSuspended">0</h3>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tabs -->
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title"><span class="card-title-icon">👤</span> Registered Users</span>
+              <div class="tab-bar" id="userTabBar">
+                <button class="tab-btn active" data-tab="customers" id="tabCustomers">Customers</button>
+                <button class="tab-btn" data-tab="vendors" id="tabVendors">Vendors</button>
+              </div>
+            </div>
+            <div class="card-body">
+              <table class="data-table" id="usersTable">
+                <thead>
+                  <tr>
+                    <th>User</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Role</th>
+                    <th>Joined</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="usersTableBody">
+                  <!-- Injected via JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+        </section>
+
+      </div><!-- /content-area -->
+    </div><!-- /main-content -->
+  </div><!-- /app-container -->
+
+
+  <!-- ══════════════════════════════════════
+       SHOP DETAIL MODAL
+  ══════════════════════════════════════ -->
+  <div class="modal-overlay" id="shopModal">
+    <div class="modal-box">
+      <button class="modal-close" id="shopModalClose">✕</button>
+      <div class="modal-title">🏪 <span id="shopModalTitle">Shop Details</span></div>
+      <div id="shopModalContent"
+        style="display:flex;flex-direction:column;gap:12px;font-size:13.5px;color:var(--text-secondary);">
+        <!-- Injected via JS -->
+      </div>
+      <div class="modal-actions">
+        <button class="btn-secondary" id="shopModalCloseBtn">Close</button>
+        <button class="btn-primary" id="shopModalSuspendBtn">🚫 Suspend Shop</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notification Container -->
+  <div class="notif-container" id="notifContainer" aria-live="polite" aria-atomic="false"></div>
+  <!-- Dashboard interactive script -->
+  <script src="js/admin.js"></script>
+</body>
+
+</html>
